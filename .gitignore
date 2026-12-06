@@ -4,7 +4,8 @@
 # node_modules
 node_modules
 
-# Firebase config
+# Firebase
+.firebase/
 src/config.js
 
 # Python cache

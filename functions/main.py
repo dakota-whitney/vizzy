@@ -21,19 +21,22 @@ set_global_options(max_instances=10)
 
 initialize_app()
 
-cors = options.CorsOptions(
-    cors_origins=["*"],
-    cors_methods=["get", "post"]
-)
+config = {
+    "region": "us-east4",
+    "cors": options.CorsOptions(
+        cors_origins=["*"],
+        cors_methods=["get", "post"]
+    )
+}
 
-@https_fn.on_call(cors=cors)
+@https_fn.on_call(**config)
 def get_template(req: https_fn.CallableRequest) -> str:
     template = req.data["template"]
     file = Path(f"templates/{template}.html")
     html = file.read_text(encoding="utf-8")
     return html
 
-@https_fn.on_call(cors=cors)
+@https_fn.on_call(**config)
 def csv_to_json(req: https_fn.CallableRequest) -> str:
     csv = req.data["text"]
     csv = io.StringIO(csv)
@@ -43,7 +46,7 @@ def csv_to_json(req: https_fn.CallableRequest) -> str:
     return csv.to_json(orient="records")
 
 
-@https_fn.on_call(cors=cors)
+@https_fn.on_call(**config)
 def excel_to_json(req: https_fn.CallableRequest) -> str:
     excel = req.data["text"]
     excel = base64.b64decode(excel)
