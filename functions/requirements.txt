@@ -1,0 +1,2 @@
+firebase_functions~=0.5.0
+pandas==3.1.1

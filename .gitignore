@@ -1,1 +1,18 @@
+# MAC tracking file
 .DS_Store
+
+# node_modules
+node_modules
+
+# Firebase config
+src/config.js
+
+# Python cache
+__pycache__/
+
+# Python virtual environment
+venv/
+*.local
+
+# Test data
+functions/data/

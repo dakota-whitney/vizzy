@@ -1,3 +1,9 @@
+@import url('datatables.net-bs5');
+
+.nav-icon:hover {
+    opacity: 50%;
+}
+
 @media (max-width: 576px) {
     .topnav-menu {
         font-size: 11px !important
