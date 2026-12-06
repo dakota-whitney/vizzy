@@ -16,3 +16,6 @@ venv/
 
 # Test data
 functions/data/
+
+# Build directory
+dist/
